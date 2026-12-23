@@ -1,0 +1,928 @@
+{
+ "characters": [
+  {
+   "key": "ram",
+   "name": "Ram",
+   "aliases": [
+    "raam",
+    "raghav",
+    "rama",
+    "ramchandra",
+    "shri ram",
+    "shriram"
+   ],
+   "file": "art/ram.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Forest dress: topknot, black curls, clean-shaven, orange cloth over one shoulder, dark red sash, rudraksha beads, bow and quiver"
+  },
+  {
+   "key": "laxman",
+   "name": "Laxman",
+   "aliases": [
+    "lakshman",
+    "lakshmana"
+   ],
+   "file": "art/laxman.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Forest dress: topknot, black curls, yellow-orange cloth, dark red sash, rudraksha beads, bow and quiver"
+  },
+  {
+   "key": "sita",
+   "name": "Sita",
+   "aliases": [
+    "janaki",
+    "seeta",
+    "vaidehi"
+   ],
+   "file": "art/sita.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Plain yellow sari over the head, marigold garland, small red bindi, white flower bracelets"
+  },
+  {
+   "key": "bharat",
+   "name": "Bharat",
+   "aliases": [
+    "bharata"
+   ],
+   "file": "art/bharat.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Gold crown, black curls, folded hands, orange-gold stole, cream dhoti"
+  },
+  {
+   "key": "shatrughna",
+   "name": "Shatrughna",
+   "aliases": [
+    "shatrughan"
+   ],
+   "file": "art/shatrughna.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Domed gold crown with small peak, black curls, pearl strands, green-orange stole, gold belt"
+  },
+  {
+   "key": "dasharath",
+   "name": "Dasharath",
+   "aliases": [
+    "dasharatha",
+    "dashrath"
+   ],
+   "file": "art/dasharath.webp",
+   "views": [
+    "folded",
+    "front34",
+    "kneel"
+   ],
+   "look": "Swept-back black hair with grey streaks, full grey beard, dark curled moustache, red rising-sun tilak, broad gold collar, stacked gold necklaces, hoop earrings, armlets, white-gold stole, yellow dhoti with lavender sash"
+  },
+  {
+   "key": "kaushalya",
+   "name": "Kaushalya",
+   "aliases": [
+    "kausalya"
+   ],
+   "file": "art/kaushalya.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Gold tiara, sheer orange veil, dark brocade blouse, long gold necklaces, pale gold skirt"
+  },
+  {
+   "key": "kaikeyi",
+   "name": "Kaikeyi",
+   "aliases": [
+    "kaikei",
+    "kekai"
+   ],
+   "file": "art/kaikeyi.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Lavender-pink striped veil, white blouse, pearl swags at the waist, brown-gold patterned skirt, forehead chain, very long black hair"
+  },
+  {
+   "key": "sumitra",
+   "name": "Sumitra",
+   "aliases": [],
+   "file": "art/sumitra.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "White veil, red blouse with gold dots, pink satin sash, deep red skirt, gold waistband, white flowers in long black hair"
+  },
+  {
+   "key": "manthara",
+   "name": "Manthara",
+   "aliases": [
+    "manthra"
+   ],
+   "file": "art/manthara.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Elderly, stooped, short grey-black wavy hair, maroon long-sleeved dress, beaded collar, peach waistband, wooden stick"
+  },
+  {
+   "key": "sumant",
+   "name": "Sumant",
+   "aliases": [
+    "sumantra"
+   ],
+   "file": "art/sumant.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Tall domed gold crown, curled moustache, white bead necklace, dark green-gold shawl"
+  },
+  {
+   "key": "vasishta",
+   "name": "Vasishta",
+   "aliases": [
+    "vashisht",
+    "vashishtha",
+    "vasishth",
+    "vasishtha"
+   ],
+   "file": "art/vasishta.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "White hair in topknot, long white beard, orange stole, golden-yellow dhoti, rudraksha"
+  },
+  {
+   "key": "urmila",
+   "name": "Urmila",
+   "aliases": [],
+   "file": "art/urmila.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Bride look: tiara, forehead chain, garland, red sari, green veil, small lamp"
+  },
+  {
+   "key": "mandavi",
+   "name": "Mandavi",
+   "aliases": [],
+   "file": "art/mandavi.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Bride look: tiara, garland, purple sari, folded hands"
+  },
+  {
+   "key": "shrutakirti",
+   "name": "Shrutakirti",
+   "aliases": [
+    "shrutkirti"
+   ],
+   "file": "art/shrutakirti.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Bride look: tiara, garland, yellow sari, red veil, flower plate"
+  },
+  {
+   "key": "janak",
+   "name": "Janak",
+   "aliases": [
+    "janaka"
+   ],
+   "file": "art/janak.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Full greying beard, tall gold crown, gold jewellery"
+  },
+  {
+   "key": "sunaina",
+   "name": "Sunaina",
+   "aliases": [
+    "sunayana"
+   ],
+   "file": "art/sunaina.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Mature face, gold tiara, forehead chain, pinkish veil with gold"
+  },
+  {
+   "key": "ravan",
+   "name": "Ravan",
+   "aliases": [
+    "dashanan",
+    "lankesh",
+    "raavan",
+    "ravana"
+   ],
+   "file": "art/ravan.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Tall crown with lion face and round plate, thick moustache, gold collar, white stole with red-gold border, black dhoti, mace"
+  },
+  {
+   "key": "indrajit",
+   "name": "Indrajit",
+   "aliases": [
+    "indrajeet",
+    "meghnad",
+    "meghnath"
+   ],
+   "file": "art/indrajit.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Tall beaded gold crown, moustache, pearl strands, cream-gold cloth"
+  },
+  {
+   "key": "vibhishana",
+   "name": "Vibhishana",
+   "aliases": [
+    "vibhishan"
+   ],
+   "file": "art/vibhishana.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Rounded gold crown, drooping moustache, white pearl strands, gold collar"
+  },
+  {
+   "key": "kumbhakarna",
+   "name": "Kumbhakarna",
+   "aliases": [
+    "kumbhakaran",
+    "kumbhkaran",
+    "kumbhkarna"
+   ],
+   "file": "art/kumbhakarna.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Gold helmet with two horns, curled moustache, big belly, green-white beads, red dhoti"
+  },
+  {
+   "key": "mandodari",
+   "name": "Mandodari",
+   "aliases": [],
+   "file": "art/mandodari.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Fan-shaped gold tiara, white bead necklaces, rust-gold sari, pale gold veil"
+  },
+  {
+   "key": "shurpanakha",
+   "name": "Shurpanakha",
+   "aliases": [
+    "shoorpanakha",
+    "surpanakha"
+   ],
+   "file": "art/shurpanakha.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "High bun with white beads, bead forehead band, big bindi, hoop earrings"
+  },
+  {
+   "key": "maricha",
+   "name": "Maricha",
+   "aliases": [
+    "mareech",
+    "marich"
+   ],
+   "file": "art/maricha.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Loose long hair, thick moustache, ash lines with red mark, orange cloth, rudraksha"
+  },
+  {
+   "key": "akampana",
+   "name": "Akampana",
+   "aliases": [
+    "akampan"
+   ],
+   "file": "art/akampana.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Rounded embossed gold helmet, very wide moustache, hoop earrings"
+  },
+  {
+   "key": "trijata_1",
+   "name": "Trijata 1",
+   "aliases": [
+    "trijata"
+   ],
+   "file": "art/trijata_1.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Curly hair, green-yellow-red bead headband, red forehead mark, bead necklaces"
+  },
+  {
+   "key": "trijata_2",
+   "name": "Trijata 2",
+   "aliases": [],
+   "file": "art/trijata_2.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Curly hair with green bead band, green blouse, brown sari, spear"
+  },
+  {
+   "key": "rakshasa_yoddha",
+   "name": "Rakshasa Yoddha",
+   "aliases": [
+    "demon soldier",
+    "rakshas",
+    "rakshasa",
+    "rakshasa warrior"
+   ],
+   "file": "art/rakshasa_yoddha.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Horned helmet, tooth necklace, crossed straps, curved sword, round shield"
+  },
+  {
+   "key": "lavanasur",
+   "name": "Lavanasur",
+   "aliases": [
+    "lavanasura"
+   ],
+   "file": "art/lavanasur.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Loose long hair, no crown, moustache, yellow cloth, pearls, armlets, broad sword"
+  },
+  {
+   "key": "rakshasa_senapati",
+   "name": "Rakshasa Senapati",
+   "aliases": [
+    "demon general"
+   ],
+   "file": "art/rakshasa_senapati.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Dark armour, red cape, pointing hand, battle axe"
+  },
+  {
+   "key": "hanuman",
+   "name": "Hanuman",
+   "aliases": [
+    "anjaneya",
+    "bajrangbali",
+    "hanumana",
+    "maruti",
+    "pawanputra"
+   ],
+   "file": "art/hanuman.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Rounded gold crown, vanara muzzle, white beads, red short dhoti, round mace"
+  },
+  {
+   "key": "sugriv",
+   "name": "Sugriv",
+   "aliases": [
+    "sugreev",
+    "sugriva"
+   ],
+   "file": "art/sugriv.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Tall silver-gold crown, dark vanara face, hoop earrings"
+  },
+  {
+   "key": "vaali",
+   "name": "Vaali",
+   "aliases": [
+    "baali",
+    "bali",
+    "vali"
+   ],
+   "file": "art/vaali.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Long dark hair, dark vanara face"
+  },
+  {
+   "key": "yamraj",
+   "name": "Yamraj",
+   "aliases": [
+    "yama",
+    "yamraaj"
+   ],
+   "file": "art/yamraj.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Grey-blue skin, horned gold crown, red cape, black dhoti, dark mace and noose"
+  },
+  {
+   "key": "angad",
+   "name": "Angad",
+   "aliases": [
+    "angada"
+   ],
+   "file": "art/angad.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Ornate gold crown, light vanara face, pearl and bead necklaces"
+  },
+  {
+   "key": "jambavan",
+   "name": "Jambavan",
+   "aliases": [
+    "jambavant",
+    "jamvant",
+    "jamwant"
+   ],
+   "file": "art/jambavan.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Long dark-brown snout, dark fur, small crown with white band"
+  },
+  {
+   "key": "nal",
+   "name": "Nal",
+   "aliases": [
+    "nala"
+   ],
+   "file": "art/nal.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Tall gold crown, vanara face"
+  },
+  {
+   "key": "neel",
+   "name": "Neel",
+   "aliases": [
+    "neela",
+    "nila"
+   ],
+   "file": "art/neel.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Gold crown, vanara face"
+  },
+  {
+   "key": "tara",
+   "name": "Tara",
+   "aliases": [],
+   "file": "art/tara.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Gold beaded cap-tiara, hoop earring, pink flowers in the hair"
+  },
+  {
+   "key": "vanara_sainik",
+   "name": "Vanara Sainik",
+   "aliases": [
+    "monkey soldier",
+    "vanar",
+    "vanar sena",
+    "vanara"
+   ],
+   "file": "art/vanara_sainik.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Young vanara, red headband, brown short cloth, wooden club"
+  },
+  {
+   "key": "shiv",
+   "name": "Shiv",
+   "aliases": [
+    "mahadev",
+    "shankar",
+    "shiva"
+   ],
+   "file": "art/shiv.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Blue-grey skin, topknot with crescent moon, serpent, tiger skin, trident with damru"
+  },
+  {
+   "key": "valmiki",
+   "name": "Valmiki",
+   "aliases": [
+    "valmik"
+   ],
+   "file": "art/valmiki.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "White beard and hair, topknot, forehead marks, white cloth"
+  },
+  {
+   "key": "mayasura",
+   "name": "Mayasura",
+   "aliases": [
+    "mayasur"
+   ],
+   "file": "art/mayasura.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Tall gold crown, white beard, red forehead mark, heavy necklaces"
+  },
+  {
+   "key": "parvati",
+   "name": "Parvati",
+   "aliases": [
+    "gauri",
+    "parvathi",
+    "uma"
+   ],
+   "file": "art/parvati.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Gold tiara, sheer white veil, pink-red sari, pink lotus, raised hand"
+  },
+  {
+   "key": "vishwamitra",
+   "name": "Vishwamitra",
+   "aliases": [
+    "vishvamitra"
+   ],
+   "file": "art/vishwamitra.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Full dark beard, topknot, orange cloth, rudraksha"
+  },
+  {
+   "key": "vishnu",
+   "name": "Vishnu",
+   "aliases": [
+    "narayan",
+    "narayana"
+   ],
+   "file": "art/vishnu.webp",
+   "views": [
+    "close",
+    "front34",
+    "reclining"
+   ],
+   "look": "Blue skin, tall gold crown, broad gold collar, conch, discus, red cloth"
+  },
+  {
+   "key": "shabari",
+   "name": "Shabari",
+   "aliases": [
+    "shabri"
+   ],
+   "file": "art/shabari.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Silver hair, saffron-yellow sari over the head, basket of berries"
+  },
+  {
+   "key": "kevat",
+   "name": "Kevat",
+   "aliases": [],
+   "file": "art/kevat.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Red head cloth, dark lean body, maroon cloth"
+  },
+  {
+   "key": "anusuya",
+   "name": "Anusuya",
+   "aliases": [
+    "anasuya",
+    "ansuya"
+   ],
+   "file": "art/anusuya.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Orange sari, long bead necklace, hair tied up"
+  },
+  {
+   "key": "nishadraj_guha",
+   "name": "Nishadraj Guha",
+   "aliases": [
+    "guh",
+    "guha",
+    "nishadraj"
+   ],
+   "file": "art/nishadraj_guha.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Beaded band, red cap with feather, colourful beads, moustache"
+  },
+  {
+   "key": "janak_ke_mantri",
+   "name": "Janak Ke Mantri",
+   "aliases": [
+    "minister of janak"
+   ],
+   "file": "art/janak_ke_mantri.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Yellow turban, greying moustache, cream long shirt, lavender shawl, scroll"
+  },
+  {
+   "key": "rishi",
+   "name": "Rishi",
+   "aliases": [
+    "muni",
+    "sadhu",
+    "sage"
+   ],
+   "file": "art/rishi.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Dark beard, topknot, red-orange cloth, prayer beads, water pot"
+  },
+  {
+   "key": "sutradhar",
+   "name": "Sutradhar",
+   "aliases": [
+    "kathavachak",
+    "narrator",
+    "storyteller"
+   ],
+   "file": "art/sutradhar.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Narrator: short grey hair, clean-shaven, cream robe, maroon shawl, wrapped book"
+  },
+  {
+   "key": "kush",
+   "name": "Kush",
+   "aliases": [
+    "kusha"
+   ],
+   "file": "art/kush.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Topknot with beads, saffron ashram clothes, arrow"
+  },
+  {
+   "key": "luv",
+   "name": "Luv",
+   "aliases": [
+    "lav",
+    "lava"
+   ],
+   "file": "art/luv.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Topknot with beads, yellow ashram clothes, bow"
+  },
+  {
+   "key": "samudra_dev",
+   "name": "Samudra Dev",
+   "aliases": [
+    "sagar dev",
+    "samudra",
+    "samudradev"
+   ],
+   "file": "art/samudra_dev.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Tall white-silver crown, long white beard"
+  },
+  {
+   "key": "sant_eknath",
+   "name": "Sant Eknath",
+   "aliases": [
+    "eknath"
+   ],
+   "file": "art/sant_eknath.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "White turban, white clothes, dark moustache"
+  },
+  {
+   "key": "brahma",
+   "name": "Brahma",
+   "aliases": [
+    "brahma dev",
+    "brahmadev",
+    "brahmaji",
+    "prajapati"
+   ],
+   "file": "art/brahma.webp",
+   "views": [
+    "close",
+    "front34",
+    "lotus"
+   ],
+   "look": "Three visible bearded faces, gold crowns, white and rose robes, four arms"
+  },
+  {
+   "key": "lakshmi",
+   "name": "Lakshmi",
+   "aliases": [
+    "laxmi",
+    "lakshmi devi",
+    "shri devi"
+   ],
+   "file": "art/lakshmi.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Lotus crown, pink and green sari, pink lotus"
+  },
+  {
+   "key": "prithvi",
+   "name": "Prithvi",
+   "aliases": [
+    "bhumi",
+    "bhudevi",
+    "dharti",
+    "earth",
+    "mother earth"
+   ],
+   "file": "art/prithvi.webp",
+   "views": [
+    "close",
+    "front34"
+   ],
+   "look": "Crown of leaves, green sari with worn earth-brown border, folded hands"
+  },
+  {
+   "key": "indra",
+   "name": "Indra",
+   "aliases": [
+    "devraj",
+    "indradev",
+    "devendra"
+   ],
+   "file": "art/indra.webp",
+   "views": [
+    "close",
+    "front34"
+   ],
+   "look": "Tall gold crown, sky-blue stole, white dhoti, golden vajra"
+  },
+  {
+   "key": "brihaspati",
+   "name": "Brihaspati",
+   "aliases": [
+    "brahaspati",
+    "guru brihaspati"
+   ],
+   "file": "art/brihaspati.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Silver beard, yellow robe, palm-leaf book"
+  },
+  {
+   "key": "rishyashringa",
+   "name": "Rishyashringa",
+   "aliases": [
+    "rishyasringa",
+    "shringi",
+    "shringi rishi",
+    "rishyashring"
+   ],
+   "file": "art/rishyashringa.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Topknot with small horn-like tuft, brown cloth, wooden ladle"
+  },
+  {
+   "key": "agni_dev",
+   "name": "Agni Dev",
+   "aliases": [
+    "agni",
+    "agnidev",
+    "yagya purush"
+   ],
+   "file": "art/agni_dev.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Flame hair, copper-red skin, covered bowl of kheer"
+  },
+  {
+   "key": "baal_ram",
+   "name": "Baal Ram",
+   "aliases": [
+    "baby ram",
+    "bal ram",
+    "infant rama"
+   ],
+   "file": "art/baal_ram.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "newborn in golden cradle, yellow blanket"
+  },
+  {
+   "key": "baal_bharat",
+   "name": "Baal Bharat",
+   "aliases": [
+    "baby bharat"
+   ],
+   "file": "art/baal_bharat.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "newborn in golden cradle, orange blanket"
+  },
+  {
+   "key": "baal_lakshman",
+   "name": "Baal Lakshman",
+   "aliases": [
+    "baby laxman",
+    "baal laxman"
+   ],
+   "file": "art/baal_lakshman.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "newborn in golden cradle, green blanket"
+  },
+  {
+   "key": "baal_shatrughna",
+   "name": "Baal Shatrughna",
+   "aliases": [
+    "baby shatrughna"
+   ],
+   "file": "art/baal_shatrughna.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "newborn in golden cradle, pink blanket"
+  },
+  {
+   "key": "nagarvasi_dholak",
+   "name": "Nagarvasi Dholak",
+   "aliases": [],
+   "file": "art/nagarvasi_dholak.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Ayodhya townsperson, celebrating"
+  },
+  {
+   "key": "nagarvasi_nartaki",
+   "name": "Nagarvasi Nartaki",
+   "aliases": [],
+   "file": "art/nagarvasi_nartaki.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Ayodhya townsperson, celebrating"
+  },
+  {
+   "key": "nagarvasi_yuvak",
+   "name": "Nagarvasi Yuvak",
+   "aliases": [],
+   "file": "art/nagarvasi_yuvak.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Ayodhya townsperson, celebrating"
+  },
+  {
+   "key": "nagarvasi_thali",
+   "name": "Nagarvasi Thali",
+   "aliases": [],
+   "file": "art/nagarvasi_thali.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Ayodhya townsperson, celebrating"
+  }
+ ]
+}

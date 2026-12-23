@@ -1,0 +1,6 @@
+__pycache__/
+*.frames/
+examples/demo/art/
+examples/demo/voice/
+examples/demo/film.wav
+.DS_Store

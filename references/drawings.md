@@ -1,0 +1,40 @@
+# Drawings
+
+`library/characters.jpg` shows everyone by name. `cast.py list` gives names and views, `cast.py cut NAME --view V` gives the file. `library/world/` has empty places (`forest_*`, `palace_hall`, ...), props and complete painted scenes (`scene_*`).
+
+## New character
+1. Tell the user who is new. Ask for a look, or offer one from the story. Get a yes for the number of pictures.
+2. `cast.py prompt NAME "look" [--woman]` prints the text. In ChatGPT (the user's browser, their account) attach **one** library picture as the style guide, paste, make the picture, download it.
+3. View it at full size: five fingers, clean outline, whole figure, flat backdrop, face like nobody else in the library.
+4. Show the user. After their yes: `cast.py add NAME FILE --aliases a,b --look "..."`. An existing name needs `--replace`.
+
+## What an action needs
+Attach the character's own library picture each time. One sheet gives many drawings and saves the limit.
+
+| Need | `--view` | Then |
+|---|---|---|
+| Gestures (arms rest, palm raised, folded, pointing, giving, seated) | `poses` | `drawings.py split`, `drawings.py pose` |
+| Walk | `walk` | the same |
+| Mouths: closed, slightly open, open "aa", wide "ee", round "oo" | `mouth`, one picture each | `drawings.py patch --box` round the mouth |
+| Eyes: half, shut | `eyes`, one picture each | `drawings.py patch --box` round both eyes |
+| Flame, smoke, cloth | ask for one sheet of 4 to 8 drawings of the same thing, same size and base | `drawings.py split` |
+| Talking close | a waist-up picture, same rules as a character | mouths and eyes from it |
+
+Minimum for a speaking part: one body, 3 mouths besides closed, 2 eyes, and one pose drawing for each gesture. A listener needs only the eyes.
+
+```
+PY drawings.py split sheet.png tmp rest raised folded
+PY drawings.py pose BASE.png tmp/raised.png rig/raised.png      # same canvas, same feet; --height if the pose is lower than the base (kneeling)
+PY drawings.py patch BASE.png open.png rig/mouth_open.png --box X Y W H
+PY drawings.py soften IN.png OUT.png                            # only when lines came out heavy; same step on ALL drawings of one rig
+```
+`patch` prints POOR when the new picture is a different face. Ask again; do not force it.
+
+## Limbs that turn
+Use a turning arm only when the arm was drawn clear of the body, or the body behind it exists as a drawing.
+`drawings.py limb BASE.png arm.png body.png --poly X Y ... --behind ARMLESS.png`. Ask ChatGPT for the armless body ("the same picture without the right arm, clothing complete behind it"), and bring it to the same canvas with `pose`. Cut across the joint in a round shape, so the ends overlap. Split again at the elbow. The wrist change is a hand or forearm drawing.
+Limits: about 20 degrees at a painted shoulder, more at an elbow hidden under a sleeve or bracelet. Beyond that, a pose drawing.
+
+## Places
+Ask for the place with nobody in it, and for front things (cradle, pillar, fence) as separate pictures. A person lifted out of a painted scene leaves a hole: get the same scene without that person first. Never smear or blur the hole shut.
+Paintings from ChatGPT are about 1670 px wide: keep the camera zoom at 1.3 or less on them.
