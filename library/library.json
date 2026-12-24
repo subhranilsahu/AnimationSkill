@@ -580,7 +580,6 @@
    ],
    "file": "art/vishnu.webp",
    "views": [
-    "close",
     "front34",
     "reclining"
    ],
@@ -737,7 +736,6 @@
    ],
    "file": "art/brahma.webp",
    "views": [
-    "close",
     "front34",
     "lotus"
    ],

@@ -25,7 +25,7 @@ Reply in the user's language, short and simple. Ask one thing at a time.
 
 ## Make
 5. **New characters first.** Ask the user how each new one should look, make them in ChatGPT, show them, save them with `cast.py add`. No scene starts before `cast.py check` passes. → `references/drawings.md`
-6. **Action drawings.** List every action in the film. Each needs its own drawing: arms, hands, walk, mouths, eyes, flames. Make the missing ones, then the rigs. → `references/drawings.md`
+6. **Action drawings.** List every action in the film. Each needs its own drawing: arms, hands, walk, mouths, eyes, flames. Make the missing ones, then the rigs. Best look: whole paintings with lifted eyelids, mouths and flames (`repaint.py`). → `references/drawings.md`
 7. **Voices and times.** Write `script.json`, run `voice.py make`, then `voice.py time`. → `references/story-sound.md`
 8. **Film.** Copy the pattern in `examples/demo/film.py`. → `references/animation.md`
    Look at stills (`cel.py still`) of every shot at its start, middle and end before rendering.
