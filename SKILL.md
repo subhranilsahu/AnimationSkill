@@ -56,7 +56,7 @@ Keep `PROJECT/plan.md` current (summary, cast, drawings made, next step), so a n
 
 ## Look and feel
 - Characters look exactly like their drawings, truly sharp. Thin clean lines, the same in every scene. No bold black outlines, grain or 3D shading.
-- **One theme in the whole film: `library/world/scene_queens_close.webp`.** Soft peach and dusty rose light, clear warm skin, thin brown lines, flat clean colour with one gentle shadow tone, a pale and slightly soft background behind crisp people. Night, forest, heaven and palace all keep this softness. Attach that picture as the style guide for every new scene, in one ChatGPT chat.
+- **One theme in the whole film: `library/world/scene_queens_close.webp`.** Soft peach and dusty rose light, clear warm skin, thin brown lines, flat clean colour with one gentle shadow tone, a pale and slightly soft background behind crisp people. Fit the light and colours to each scene's place and time (green hermitage, golden field, evening), but every scene keeps this softness, line and quality. Attach that picture as the style guide for every new scene, in one ChatGPT chat.
 - Picture quality comes first: view every painting at full size and paint a weak one again. Never sharpen hard or darken; it makes the lines thick and black.
 - Mouths open and close gradually through several small steps with the voice. One open and one closed picture looks jerky.
 - Paint a scene whole, with its people, hands and props in it. Never paste flat cut-outs on a painted place, never cut a painted hand apart, never use a colour filter to fake the theme.
