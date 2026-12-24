@@ -82,5 +82,5 @@ def main():
         W,H,G,B,N=300,450,14,40,10; cs=d['characters']; R=-(-len(cs)//N); im=Image.new('RGB',(N*(W+G)+G,R*(H+B+G)+G),(24,30,44)); dr=ImageDraw.Draw(im); f=ImageFont.load_default(21)
         for i,c in enumerate(cs):
             x,y=G+i%N*(W+G),G+i//N*(H+B+G); q=Image.open(L/c['file']).convert('RGBA'); q.thumbnail((W,H),Image.LANCZOS); im.paste((214,220,216),(x,y,x+W,y+H)); im.paste(q,(x+(W-q.width)//2,y+H-q.height),q); dr.text((x+W/2,y+H+B/2),c['name'].upper(),font=f,fill=(255,214,120),anchor='mm')
-        im.save(o.out,quality=92); print(o.out,len(cs))
+        im.save(o.out,quality=80); print(o.out,len(cs))
 if __name__=='__main__': main()

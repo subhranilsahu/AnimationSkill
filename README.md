@@ -4,7 +4,7 @@ A Claude Code skill. Give it a story video; it makes a new five-minute hand-draw
 
 ## Install
 ```bash
-git clone https://github.com/subhranilsahu/AnimationSkill.git ~/.claude/skills/AnimationSkill
+mkdir -p ~/.claude/skills/AnimationSkill && curl -L https://github.com/subhranilsahu/AnimationSkill/archive/refs/heads/main.tar.gz | tar xz --strip-components=1 -C ~/.claude/skills/AnimationSkill
 ```
 ```bash
 bash ~/.claude/skills/AnimationSkill/scripts/setup.sh
