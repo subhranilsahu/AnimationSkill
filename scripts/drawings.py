@@ -26,6 +26,24 @@ def save(p, a):
     print(p, a.shape[1], "x", a.shape[0])
 
 
+def unmix(a, q, bg, d):
+    """Strong backdrop colour (green, cyan): take its share out of every edge pixel, so outlines stay whole. Inside the figure nothing changes."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats((d < 60).astype(np.uint8))
+    big = np.zeros(n, np.uint8)
+    big[1:] = st[1:, 4] > 5
+    near = cv2.dilate(big[lab], np.ones((9, 9))) > 0
+    ax = bg - bg.mean()
+    share = np.clip(((q - q.mean(2, keepdims=True)) @ ax) / (ax @ ax), 0, 1)
+    share = np.where(near, np.clip((share - 0.04) / 0.88, 0, 1), 0)[..., None]
+    k = 1 - share[..., 0]
+    n, lab, st, _ = cv2.connectedComponentsWithStats((k > 0.5).astype(np.uint8))
+    keep = np.zeros(n, np.uint8)
+    keep[1:] = st[1:, 4] > 400
+    k = k * cv2.dilate(keep[lab], np.ones((5, 5)))
+    c = np.clip((q - share * bg) / np.maximum(1 - share, 0.15), 0, 255)
+    return np.dstack([c, k * 255]).round().astype(np.uint8)
+
+
 def key(a):
     if a[..., 3].min() < 250:
         return a
@@ -35,6 +53,8 @@ def key(a):
     if np.median(np.abs(rim - bg).sum(1)) > 16:
         sys.exit("The backdrop is not one flat colour. Ask for the drawing again on a flat backdrop.")
     d = np.sqrt(((q - bg) ** 2).sum(2))
+    if np.ptp(bg) > 90:
+        return unmix(a, q, bg, d)
     n, lab, st, _ = cv2.connectedComponentsWithStats((d < 42).astype(np.uint8))
     big = np.zeros(n, np.uint8)
     big[1:] = st[1:, 4] > 220

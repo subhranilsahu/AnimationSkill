@@ -6,7 +6,7 @@ argument-hint: "[video path]"
 
 # AnimationSkill
 
-A story video goes in. A new five-minute hand-drawn 2D film comes out: 1920x1080, 30 fps, Hindi voices, English captions, soft pastel 1990s cel look.
+A story video goes in. A new five-minute hand-drawn 2D film comes out: 1920x1080, 30 fps, Hindi voices, English captions, warm golden-evening 1990s cel look.
 
 **The one law: a drawing may be moved, turned at a joint, or replaced by another drawing. It is never bent.** A beautiful still picture beats a distorted moving one.
 
@@ -55,7 +55,10 @@ Keep `PROJECT/plan.md` current (summary, cast, drawings made, next step), so a n
 | "`check.py` fails only a little" | Fix the film, not the check |
 
 ## Look and feel
-- Characters look exactly like their drawings, truly sharp. Thin soft charcoal lines, soft pastel colours, the same in every scene. No bold black outlines, grain, 3D shading or rim light.
+- Characters look exactly like their drawings, truly sharp. Thin clean lines, the same in every scene. No bold black outlines, grain or 3D shading.
+- **One theme in the whole film: `library/world/scene_cradle_wide.webp`.** Rich deep colours, golden light from one side, violet shade, long soft shadows, dusk sky. Night, forest, heaven and palace all keep it. Attach that picture as the style guide for every new scene, in one ChatGPT chat.
+- Paint a scene whole, with its people, hands and props in it. Never paste flat cut-outs on a painted place, never cut a painted hand apart, never use a colour filter to fake the theme.
+- Before the film is built, put one still of every scene on one sheet beside the cradle scene. One that looks like another film is painted again.
 - One calm face. Expressions change very little and slowly.
 - Calm, soft backgrounds. A few petals, leaves or birds, never over a face.
 - A new angle about every 5 seconds with a slow drift. Few close-ups, only for a real feeling, from a close drawing and not from zooming.

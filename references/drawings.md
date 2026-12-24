@@ -2,11 +2,15 @@
 
 `library/characters.jpg` shows everyone by name. `cast.py list` gives names and views, `cast.py cut NAME --view V` gives the file. `library/world/` has empty places (`forest_*`, `palace_hall`, ...), props and complete painted scenes (`scene_*`).
 
+The three `scene_cradle_*` pictures are the film's theme. The other scenes and places are paler: use them for layout and paint them again in the theme.
+
 ## New character
 1. Tell the user who is new. Ask for a look, or offer one from the story. Get a yes for the number of pictures.
 2. `cast.py prompt NAME "look" [--woman]` prints the text. In ChatGPT (the user's browser, their account) attach **one** library picture as the style guide, paste, make the picture, download it.
 3. View it at full size: five fingers, clean outline, whole figure, flat backdrop, face like nobody else in the library.
 4. Show the user. After their yes: `cast.py add NAME FILE --aliases a,b --look "..."`. An existing name needs `--replace`.
+
+Backdrop: pure light green or pure cyan, whichever nobody on the sheet wears. Up to four figures fit one 3:2 sheet (each about 1000 px tall); one figure alone comes out sharper.
 
 ## What an action needs
 Attach the character's own library picture each time. One sheet gives many drawings and saves the limit.

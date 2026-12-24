@@ -77,9 +77,7 @@
    ],
    "file": "art/dasharath.webp",
    "views": [
-    "folded",
-    "front34",
-    "kneel"
+    "front34"
    ],
    "look": "Swept-back black hair with grey streaks, full grey beard, dark curled moustache, red rising-sun tilak, broad gold collar, stacked gold necklaces, hoop earrings, armlets, white-gold stole, yellow dhoti with lavender sash"
   },
@@ -771,7 +769,6 @@
    ],
    "file": "art/prithvi.webp",
    "views": [
-    "close",
     "front34"
    ],
    "look": "Crown of leaves, green sari with worn earth-brown border, folded hands"
@@ -786,7 +783,6 @@
    ],
    "file": "art/indra.webp",
    "views": [
-    "close",
     "front34"
    ],
    "look": "Tall gold crown, sky-blue stole, white dhoti, golden vajra"
