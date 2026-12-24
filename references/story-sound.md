@@ -8,7 +8,7 @@ The story sets the length; there is no fixed number.
 4. In the summary show the total, the list of events kept and the list of events cut, and the number of pictures. More length means more pictures, so the user decides on both together.
 
 About 12 lines of speech a minute. Hook in the first 10 s, one clear close.
-- Keep every event that a later episode depends on (a promise, a curse, a birth, a gift, who knows a secret). Compare several tellings when unsure. Cut travel, repeats and side talk.
+- Keep every event that a later episode depends on (a promise, a curse, a birth, a gift, who knows a secret). Compare several tellings when unsure.
 - Each scene: who wants what, what changes. New words, same events. Do not copy dialogue from the video.
 - The narrator names each new person when they appear and says how much time has passed.
 - Show a means of arrival as the source tells it, once.

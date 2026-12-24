@@ -9,7 +9,7 @@ Rig folder: rig.json plus transparent PNGs that all share one canvas size (so ev
    "mouth":"mouth", "eyes":"eyes"}
 A part without a "rest" file may use null: nothing is drawn. See references/animation.md.
 """
-import argparse, functools, importlib.util, json, math, os, subprocess, sys
+import argparse, collections, functools, hashlib, importlib.util, json, math, os, subprocess, sys
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -90,8 +90,29 @@ def size(k):
     return np.diag([k, k, 1.0])
 
 
-@functools.lru_cache(160)
+_kept, _room = collections.OrderedDict(), [1.5e9]
+
+
 def drawing(path, level=0):
+    """_drawing, remembered. Bounded by memory and not by number, so a long film with many paintings still fits."""
+    k = (path, level)
+    if k in _kept:
+        _kept.move_to_end(k)
+        return _kept[k]
+    v = _drawing(path, level)
+    _kept[k] = v
+    while len(_kept) > 1 and sum(a.nbytes for a, _, _ in _kept.values()) > _room[0]:
+        _kept.popitem(last=False)
+    return v
+
+
+@functools.lru_cache(2000)
+def solid(path, level):
+    """True when the picture has no transparent pixel, like a painting."""
+    return bool(drawing(path, level)[0][..., 3].min() >= 1)
+
+
+def _drawing(path, level):
     """(picture, x, y): cropped, colour multiplied by alpha, halved `level` times for clean reduction."""
     if level:
         a, x, y = drawing(path, level - 1)
@@ -138,6 +159,9 @@ def put(fr, path, m, alpha=1.0):
     o = np.clip(o, 0, 1) * alpha
     o[..., :3] = np.minimum(o[..., :3], o[..., 3:])
     r = fr[y0:y1, x0:x1]
+    if alpha >= 1 and r.shape == fr.shape and fr.shape[2] == 3 and solid(str(path), level) and o[..., 3].min() >= 1:
+        fr[:] = o[..., :3]  # a painting that fills the frame hides everything behind it
+        return
     r *= 1 - o[..., 3:]
     r += o if fr.shape[2] == 4 else o[..., :3]
 
@@ -369,8 +393,12 @@ class Film:
             if a <= t < b:
                 caption(fr, x, min(1.0, (t - a) / 0.15, (b - t) / 0.15))
         fr *= min(1.0, t / 0.8 + 0.02, (s.dur - t) / 1.2)
-        r = np.random.default_rng(0).random((H, W, 1), np.float32)  # the same dither in every frame: still parts stay still
-        return (np.clip(fr, 0, 1) * 255 + r * 0.999).astype(np.uint8)
+        return (np.clip(fr, 0, 1) * 255 + _dither()).astype(np.uint8)
+
+
+@functools.lru_cache(1)
+def _dither():
+    return np.random.default_rng(0).random((H, W, 1), np.float32) * 0.999  # the same in every frame: still parts stay still
 
 
 def load(path):
@@ -383,30 +411,89 @@ def load(path):
 
 
 _film = None
+PART = 120  # frames in one finished piece of film
+CODEC = ["-c:v", "libx264", "-crf", "14", "-preset", "medium", "-tune", "animation", "-threads", "1", "-vf", "scale=in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p",
+         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 
 
-def _init(path):
+def _init(path, room):
     global _film
     cv2.setNumThreads(1)
+    _room[0] = room
     _film = load(path)
 
 
-def _job(a):
-    t, f = a
-    cv2.imwrite(f + ".tmp.png", _film.frame(t), [cv2.IMWRITE_PNG_COMPRESSION, 1])
-    os.replace(f + ".tmp.png", f)
-    return f
+def _part(a):
+    """Draw frames n0 to n1 straight into a small finished video. Nothing else is written to disk."""
+    n0, n1, out = a
+    tmp = out + ".tmp.mp4"
+    c = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *CODEC, "-video_track_timescale", "15360", tmp], stdin=subprocess.PIPE)
+    try:
+        for i in range(n0, n1):
+            c.stdin.write(_film.frame(i / FPS).tobytes())
+    finally:
+        c.stdin.close()
+        bad = c.wait()
+    if bad:
+        raise RuntimeError(f"ffmpeg failed on frames {n0} to {n1}")
+    os.replace(tmp, out)
+    return n1 - n0
+
+
+def render(o, f):
+    d = Path(o.out).with_suffix(".parts")
+    d.mkdir(parents=True, exist_ok=True)
+    note = d / "made_from.json"
+    now = dict(code=hashlib.sha256(Path(o.film).read_bytes()).hexdigest(), shots=[[s.name, round(s.start, 4), round(s.end, 4)] for s in f.shots])
+    old = json.loads(note.read_text()) if note.exists() else None
+    if o.fresh:
+        [x.unlink() for x in d.glob("*.mp4")]
+    elif old and old["shots"] != now["shots"]:
+        sys.exit("The shots or their times changed. Render with --fresh.")
+    elif old and old["code"] != now["code"] and not o.redo:
+        sys.exit("The film changed. Add --redo SHOT[,SHOT] to draw only those shots again, or --fresh for everything.")
+    b = min(o.b or f.dur, f.dur)
+    n0, n1 = round(o.a * FPS), round(b * FPS)
+    q = [(max(n0, k), min(n1, k + PART)) for k in range(n0 // PART * PART, n1, PART)]
+    for name in filter(None, (o.redo or "").split(",")):
+        hit = [s for s in f.shots if s.name == name]
+        if not hit:
+            sys.exit(f"no shot named {name}: " + ", ".join(s.name for s in f.shots))
+        for s in hit:  # a veil shows this shot a little before and after its own time
+            for x in d.glob("*.mp4"):
+                x0, x1 = map(int, x.name.split(".")[0].split("-"))
+                if x0 / FPS < s.end + f.v and x1 / FPS > s.start - f.v:
+                    x.unlink()
+    note.write_text(json.dumps(now))
+    q = [(x, y, str(d / f"{x:06d}-{y:06d}.mp4")) for x, y in q]
+    todo, done = [x for x in q if not Path(x[2]).exists()], 0
+    total = sum(y - x for x, y, _ in todo)
+    try:
+        ram = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+    except (ValueError, OSError, AttributeError):
+        ram = 8e9
+    with Pool(o.jobs, _init, (o.film, 0.4 * ram / o.jobs)) as P:
+        for k in P.imap_unordered(_part, todo):
+            done += k
+            print(done, "/", total, flush=True)
+    (d / "list.txt").write_text("".join(f"file '{Path(x[2]).name}'\n" for x in q))
+    c = ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(d / "list.txt")]
+    if f.sound and Path(f.sound).exists():
+        c += ["-ss", str(o.a), "-i", str(f.sound), "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "256k"]
+    subprocess.run(c + ["-c:v", "copy", "-t", str((n1 - n0) / FPS), "-movflags", "+faststart", o.out], check=True)
+    print(o.out)
 
 
 def main():
-    p = argparse.ArgumentParser(description="cel.py still FILM.py OUT.png T... | cel.py render FILM.py OUT.mp4 [--from A --to B] [--fresh]")
+    p = argparse.ArgumentParser(description="cel.py still FILM.py OUT.png T... | cel.py render FILM.py OUT.mp4 [--from A --to B] [--fresh | --redo SHOT,SHOT]")
     p.add_argument("cmd", choices=["still", "render"])
     p.add_argument("film")
     p.add_argument("out")
     p.add_argument("times", nargs="*", type=float)
     p.add_argument("--from", dest="a", type=float, default=0)
     p.add_argument("--to", dest="b", type=float)
-    p.add_argument("--fresh", action="store_true", help="draw every frame again (needed after any change)")
+    p.add_argument("--fresh", action="store_true", help="draw everything again")
+    p.add_argument("--redo", metavar="SHOT[,SHOT]", help="after a fix inside some shots: draw only those again")
     p.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 4) - 3))
     o = p.parse_args()
     f = load(o.film)
@@ -419,24 +506,7 @@ def main():
         n = min(3, len(L))
         cv2.imwrite(o.out, np.vstack([np.hstack(L[i:i + n]) for i in range(0, len(L), n)]))
         return print(o.out)
-    b = min(o.b or f.dur, f.dur)
-    d = Path(o.out).with_suffix(".frames")
-    d.mkdir(parents=True, exist_ok=True)
-    if o.fresh:
-        [x.unlink() for x in d.glob("*.png")]
-    n0, n1 = round(o.a * FPS), round(b * FPS)
-    q = [(i / FPS, str(d / f"{i:06d}.png")) for i in range(n0, n1) if not (d / f"{i:06d}.png").exists()]
-    with Pool(o.jobs, _init, (o.film,)) as P:
-        for k, _ in enumerate(P.imap_unordered(_job, q, 4)):
-            if k % 300 == 0:
-                print(k, "/", len(q), flush=True)
-    c = ["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-start_number", str(n0), "-i", str(d / "%06d.png")]
-    if f.sound and Path(f.sound).exists():
-        c += ["-ss", str(o.a), "-i", str(f.sound), "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "256k"]
-    c += ["-frames:v", str(n1 - n0), "-t", str((n1 - n0) / FPS), "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-tune", "animation",
-          "-vf", "scale=in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart", o.out]
-    subprocess.run(c, check=True)
-    print(o.out)
+    render(o, f)
 
 
 if __name__ == "__main__":

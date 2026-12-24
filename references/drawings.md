@@ -54,8 +54,8 @@ Paintings from ChatGPT are about 1670 px wide: keep the camera zoom at 1.3 or le
 ## Living paintings (for quiet shots; people who act need the separate PNGs above)
 Paint each scene as one finished picture with its people in it. Hands stay whole and light, line and colour agree, because nothing is cut out.
 1. One wide painting and one closer painting per scene, all in the film's one look. 16:9.
-2. For each painting ask ChatGPT for one edit of the attached picture: *"Same picture, size and framing, every line where it is. Only the eyelids gently closed and the mouth slightly open as in quiet speech (small dark opening, no teeth, jaw stays in place). Nothing else changes."* With a fire add: *"and the flames a moment later: same size and base, different curves."* Attach the picture each time.
-3. Lift only what changed: `PY scripts/repaint.py BASE EDIT eyes.png --box ...` (one box round each eye with its brow), again for the mouth, and with `--fire` for flames. View every `_check.jpg`: a second brow line, or a lid cut in half, means the box is wrong.
+2. For each painting ask ChatGPT for one edit of the attached picture: *"Same picture, size and framing, every line where it is. Only the eyelids gently closed. Nothing else changes."* For a speaker, one more edit for each mouth: *"only the mouth slightly open / half open / open, as in quiet speech (small dark opening, no teeth, jaw stays in place)"*. One open mouth alone was rejected: it flips. With a fire add: *"and the flames a moment later: same size and base, different curves."* Attach the picture each time.
+3. Lift only what changed: `PY scripts/repaint.py BASE EDIT eyes.png --box ...` (one box round each eye with its brow), again for each mouth, and with `--fire` for flames. View every `_check.jpg`: a second brow line, or a lid cut in half, means the box is wrong.
 4. In `film.py`: `cel.plate` the painting, then the piece at the same place while the person blinks or speaks.
 5. New angles come from the camera. Do not crop through a neck or a face: show the head, or frame hands or cradles alone.
 A walking person is the exception: a walk sheet of separate drawings over an empty painting.

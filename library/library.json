@@ -776,6 +776,116 @@
     "front34"
    ],
    "look": "Flame hair, copper-red skin, covered bowl of kheer"
+  },
+  {
+   "key": "bal_ram",
+   "name": "Bal Ram",
+   "number": "",
+   "aliases": [
+    "young ram",
+    "child ram"
+   ],
+   "file": "art/bal_ram.webp",
+   "views": [
+    "ashram",
+    "front34"
+   ],
+   "look": "Boy of 8, calm oval face, black curls with topknot and gold band, red tilak, pearls, gold bracelets, yellow dhoti, dark red sash, small green bow",
+   "added": "2026-12-24"
+  },
+  {
+   "key": "bal_bharat",
+   "name": "Bal Bharat",
+   "number": "",
+   "aliases": [
+    "young bharat",
+    "child bharat"
+   ],
+   "file": "art/bal_bharat.webp",
+   "views": [
+    "ashram",
+    "front34"
+   ],
+   "look": "Boy of 8, gentle oval face, soft straight brows, long black curls with gold hair band, lavender dhoti, pink sash, small orange bow",
+   "added": "2026-12-24"
+  },
+  {
+   "key": "bal_laxman",
+   "name": "Bal Laxman",
+   "number": "",
+   "aliases": [
+    "young laxman",
+    "child laxman",
+    "bal lakshman"
+   ],
+   "file": "art/bal_laxman.webp",
+   "views": [
+    "ashram",
+    "front34"
+   ],
+   "look": "Boy of 7, sturdy, squarer face, strong raised brows, tousled black curls, mint dhoti, orange sash, small purple bow",
+   "added": "2026-12-24"
+  },
+  {
+   "key": "bal_shatrughna",
+   "name": "Bal Shatrughna",
+   "number": "",
+   "aliases": [
+    "young shatrughna",
+    "child shatrughna"
+   ],
+   "file": "art/bal_shatrughna.webp",
+   "views": [
+    "ashram",
+    "front34"
+   ],
+   "look": "Boy of 6, smallest, round face, very big eyes, short curls with fringe, rose dhoti, sky-blue sash, small yellow bow",
+   "added": "2026-12-24"
+  },
+  {
+   "key": "toddler_ram",
+   "name": "Toddler Ram",
+   "number": "",
+   "aliases": [
+    "baby ram",
+    "shishu ram"
+   ],
+   "file": "art/toddler_ram.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Ram aged 2, chubby, short black curls, yellow silk tunic and dhoti, dark red sash, pearls, gold anklets with bells",
+   "added": "2026-12-24"
+  },
+  {
+   "key": "arundhati",
+   "name": "Arundhati",
+   "number": "",
+   "aliases": [
+    "gurumata",
+    "guru mata"
+   ],
+   "file": "art/arundhati.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Woman of about 60, soft round face, grey braid over the shoulder, red bindi, cream sari with maroon border, white blouse, peach shawl, wooden beads",
+   "added": "2026-12-24"
+  },
+  {
+   "key": "kakbhushundi",
+   "name": "Kakbhushundi",
+   "number": "",
+   "aliases": [
+    "kak bhushundi",
+    "crow"
+   ],
+   "file": "art/kakbhushundi.webp",
+   "views": [
+    "front34"
+   ],
+   "look": "Real Indian house crow, black with warm grey neck and breast, amber-brown eye",
+   "added": "2026-12-24"
   }
  ]
 }

@@ -41,6 +41,14 @@ SHEETS={
  'walk':"One wide sheet with 6 separate full-body figures side by side with clear space between them, all the same size, walking in profile to the right, feet on one ground line, one walk cycle in order: right heel touches, right foot flat, left leg passes, left heel touches, left foot flat, right leg passes. {look}",
  'mouth':"The SAME picture, same framing, nothing changed except the mouth: {look}. The shape is small and gentle, no teeth, the head, eyes and lines stay exactly where they are.",
  'eyes':"The SAME picture, same framing, nothing changed except the eyelids: {look}. The head, brows and lines stay exactly where they are."}
+def sheet(d,out):
+    """Everyone by name on one page. Made again whenever someone is added."""
+    from PIL import Image,ImageDraw
+    from cel import _font
+    W,H,N=300,450,10; cs=d['characters']; im=Image.new('RGB',(N*W,-(-len(cs)//N)*H),(238,238,238)); dr=ImageDraw.Draw(im); f=_font(22)
+    for i,c in enumerate(cs):
+        x,y=i%N*W,i//N*H; q=Image.open(L/c['file']).convert('RGBA'); q.thumbnail((290,400),Image.LANCZOS); im.paste(q,(x+(W-q.width)//2,y+405-q.height),q); dr.text((x+W/2,y+430),c['name'],font=f,fill=(50,40,50),anchor='mm')
+    im.save(out,quality=85)
 def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); q=p.add_subparsers(dest='c',required=True)
     q.add_parser('list'); a=q.add_parser('check'); a.add_argument('names',nargs='+')
@@ -76,11 +84,6 @@ def main():
             ix=index(d); bad=[x for x in al if x in ix]
             if bad: raise SystemExit(f'alias already used: {bad}')
             k=norm(o.name).replace(' ','_'); c=dict(key=k,name=o.name.title(),number='',aliases=al,file=f'art/{k}.webp',views=['front34'],look=o.look,added=str(datetime.date.today())); store(L/c['file'],im); d['characters'].append(c)
-        J.write_text(json.dumps(d,indent=1,ensure_ascii=False)); print('saved',c['name'],c['views'])
-    elif o.c=='sheet':
-        from PIL import Image,ImageDraw,ImageFont
-        W,H,G,B,N=300,450,14,40,10; cs=d['characters']; R=-(-len(cs)//N); im=Image.new('RGB',(N*(W+G)+G,R*(H+B+G)+G),(24,30,44)); dr=ImageDraw.Draw(im); f=ImageFont.load_default(21)
-        for i,c in enumerate(cs):
-            x,y=G+i%N*(W+G),G+i//N*(H+B+G); q=Image.open(L/c['file']).convert('RGBA'); q.thumbnail((W,H),Image.LANCZOS); im.paste((214,220,216),(x,y,x+W,y+H)); im.paste(q,(x+(W-q.width)//2,y+H-q.height),q); dr.text((x+W/2,y+H+B/2),c['name'].upper(),font=f,fill=(255,214,120),anchor='mm')
-        im.save(o.out,quality=80); print(o.out,len(cs))
+        J.write_text(json.dumps(d,indent=1,ensure_ascii=False)); sheet(d,L/'characters.jpg'); print('saved',c['name'],c['views'])
+    elif o.c=='sheet': sheet(d,o.out); print(o.out,len(d['characters']))
 if __name__=='__main__': main()

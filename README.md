@@ -15,6 +15,6 @@ Needs: Python 3.10+, ffmpeg, a local [VoiceStudio](references/story-sound.md) se
 
 ## Inside
 - `SKILL.md`: the workflow and the rules
-- `library/`: 60 characters, ready cut out, and one theme picture ([overview](library/characters.jpg))
+- `library/`: the saved characters, ready cut out, and one theme picture ([overview](library/characters.jpg))
 - `scripts/`: `intake` (study a video), `cast` (characters), `drawings` (layers), `voice`, `sound`, `cel` (animation and render), `check` (quality)
 - `examples/demo/`: a small complete film
