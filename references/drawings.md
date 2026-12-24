@@ -43,7 +43,7 @@ Limits: about 20 degrees at a painted shoulder, more at an elbow hidden under a 
 Ask for the place with nobody in it, and for front things (cradle, pillar, fence) as separate pictures. A person lifted out of a painted scene leaves a hole: get the same scene without that person first. Never smear or blur the hole shut.
 Paintings from ChatGPT are about 1670 px wide: keep the camera zoom at 1.3 or less on them.
 
-## Living paintings (the best looking way, used for the whole of Ramayan episode 1)
+## Living paintings (for quiet shots; people who act need the separate PNGs above)
 Paint each scene as one finished picture with its people in it. Hands stay whole and light, line and colour agree, because nothing is cut out.
 1. One wide painting and one closer painting per scene, all in the film's one look. 16:9.
 2. For each painting ask ChatGPT for one edit of the attached picture: *"Same picture, size and framing, every line where it is. Only the eyelids gently closed and the mouth slightly open as in quiet speech (small dark opening, no teeth, jaw stays in place). Nothing else changes."* With a fire add: *"and the flames a moment later: same size and base, different curves."* Attach the picture each time.

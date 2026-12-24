@@ -25,7 +25,7 @@ Reply in the user's language, short and simple. Ask one thing at a time.
 
 ## Make
 5. **New characters first.** Ask the user how each new one should look, make them in ChatGPT, show them, save them with `cast.py add`. No scene starts before `cast.py check` passes. → `references/drawings.md`
-6. **Action drawings.** List every action in the film. Each needs its own drawing: arms, hands, walk, mouths, eyes, flames. Make the missing ones, then the rigs. Best look: whole paintings with lifted eyelids, mouths and flames (`repaint.py`). → `references/drawings.md`
+6. **Action drawings.** List every action in the film. Each needs its own drawing: arms, hands, walk, mouths, eyes, flames. Make the missing ones, then the rigs. Quiet shots: whole paintings with lifted eyelids, mouths and flames (`repaint.py`). → `references/drawings.md`
 7. **Voices and times.** Write `script.json`, run `voice.py make`, then `voice.py time`. → `references/story-sound.md`
 8. **Film.** Copy the pattern in `examples/demo/film.py`. → `references/animation.md`
    Look at stills (`cel.py still`) of every shot at its start, middle and end before rendering.
@@ -39,7 +39,8 @@ Keep `PROJECT/plan.md` current (summary, cast, drawings made, next step), so a n
 | Wanted | Do | Never |
 |---|---|---|
 | Arm or hand gesture | Turn upper arm and forearm at their joints, swap the hand drawing. Big change: new pose drawing | Bend, shear or warp the picture |
-| Talking | Swap small registered mouth drawings by sound | Stretch the lips or jaw |
+| Talking | Swap small registered mouth drawings by sound: closed, slightly open, half open, open, and back through the same steps | Stretch the lips or jaw; jump between one open and one closed picture |
+| Head turn, nod, look down | Head as its own PNG, turned a few degrees at the neck over a finished neck and hair behind it. Bigger turn: new head drawings with in-betweens | Bend the neck, tilt the whole body, shear the face |
 | Blink | Swap eye drawings: half, shut, shut, half | Squash the eye |
 | Walking | A walk sheet; the body advances with each drawing | Slide or rock a standing figure |
 | Fire, cloth, water, smoke | A cycle of 4 to 8 drawings at 8 per second | Ripple one drawing |
@@ -53,6 +54,9 @@ Keep `PROJECT/plan.md` current (summary, cast, drawings made, next step), so a n
 | "The ChatGPT limit is small, so I will bend this one" | Hold the pose still and tell the user which drawing is missing |
 | "It looks frozen" | Add a camera move, a blink, a reaction shot |
 | "`check.py` fails only a little" | Fix the film, not the check |
+
+## Movement every speaking or acting shot needs
+Plan it before asking for drawings, because the separate PNGs come from ChatGPT: head, upper arm, forearm, hands in the needed poses, eyes and four mouths, plus the body painted complete behind them. A whole painting with only blinking eyes and lips is for quiet listening shots. Hands that touch an object stay in one drawing with it.
 
 ## Look and feel
 - Characters look exactly like their drawings, truly sharp. Thin clean lines, the same in every scene. No bold black outlines, grain or 3D shading.
