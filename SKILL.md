@@ -13,26 +13,24 @@ A story video goes in. A new five-minute hand-drawn 2D film comes out: 1920x1080
 `SK` = this folder. `PY` = `~/.animation-skill/venv/bin/python` (made by `bash SK/scripts/setup.sh`).
 
 ## Start
-Reply in the user's language, short and simple. Ask one thing at a time.
+All replies are in English, short and simple. Ask one thing at a time.
 
-1. **Video.** No path given: ask for the video file and stop. Nothing else in that message.
-2. **Images.** Ask if they have pictures to use (new characters, places, a style). "No" is fine: `library/` already holds 72 characters and the theme picture; places are painted new for each film.
-3. **Study.** `PY SK/scripts/intake.py VIDEO PROJECT/study`. View every sheet, read the transcript. Research the story, so no event that later episodes need is lost.
-4. **Summary.** Send the user, then wait for their yes:
-   - the five-minute story, scene by scene, with times
-   - the cast: already saved / **new** (`PY SK/scripts/cast.py check NAME ...`; exit code 3 means someone is new)
-   - how many new drawings it needs from ChatGPT
+1. **First reply**, when no video came with the command, is exactly this and nothing else: `Yoo Nga! Send me the raw file.`
+2. **When the video arrives** (or came with the command), reply exactly `Got the file Nga` and start the study in the same turn.
+3. **Study.** `PY SK/scripts/intake.py VIDEO PROJECT/study`. View every sheet, read the transcript. Research the story, so no event that later episodes need is lost. List everyone who appears and run `PY SK/scripts/cast.py check NAME ...`.
+4. **Characters.** Use the 60 saved characters as they are; never redraw or redesign one. Exit code 3 means someone is new. Then ask by yourself, before drawing: "I found a new character: NAME, who does ... in the story. Should I make the character image?" Name all new ones in one message, with a suggested look for each.
+5. **Summary.** Send it, then wait for a yes: the five-minute story scene by scene with times, the cast, and how many new pictures it needs from ChatGPT.
 
 ## Make
-5. **New characters first.** Ask the user how each new one should look, make them in ChatGPT, show them, save them with `cast.py add`. No scene starts before `cast.py check` passes. → `references/drawings.md`
-6. **Drawings.** Go through the shots and list what moves in each, before asking ChatGPT for anything. All pictures are planned together and made right the first time, at the highest quality. → `references/drawings.md`
+6. **New characters first**, only those the user said yes to. Make them in ChatGPT, show them, save them with `cast.py add`. No scene starts before `cast.py check` passes. → `references/drawings.md`
+7. **Drawings.** Go through the shots and list what moves in each, before asking ChatGPT for anything. All pictures are planned together and made right the first time, at the highest quality. → `references/drawings.md`
    - *Someone speaks or acts:* separate PNGs. Head, upper arm, forearm, hand poses, eyes, four mouths, and the body painted complete behind them.
    - *Quiet shot, or hands on an object:* one whole painting; lift only eyelids, mouth and flames from an edited copy (`repaint.py`).
-7. **Voices and times.** Write `script.json`, run `voice.py make`, then `voice.py time`. → `references/story-sound.md`
-8. **Film.** Copy the pattern in `examples/demo/film.py`. → `references/animation.md`
+8. **Voices and times.** Write `script.json`, run `voice.py make`, then `voice.py time`. → `references/story-sound.md`
+9. **Film.** Copy the pattern in `examples/demo/film.py`. → `references/animation.md`
    Look at stills (`cel.py still`) of every shot at its start, middle and end before rendering.
-9. **Render.** `PY SK/scripts/cel.py render film.py OUT.mp4` in the background, about 10 minutes for five minutes of film. It continues where it stopped; after a change add `--fresh`.
-10. **Check, fix, deliver one video.** All three must print PASSED, then look at the sheets and at 12 frames in a row of every action:
+10. **Render.** `PY SK/scripts/cel.py render film.py OUT.mp4` in the background, about 10 minutes for five minutes of film. It continues where it stopped; after a change add `--fresh`.
+11. **Check, fix, deliver one video.** All three must print PASSED, then look at the sheets and at 12 frames in a row of every action:
     `check.py rig RIGDIR OUT.jpg` · `check.py film film.py OUT.jpg` · `check.py video OUT.mp4 film.py`
 
 Keep `PROJECT/plan.md` current (summary, cast, drawings made, next step), so a new session can go on. Never overwrite an earlier render: v1, v2, v3.

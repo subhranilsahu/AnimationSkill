@@ -315,26 +315,14 @@
    "look": "Rounded embossed gold helmet, very wide moustache, hoop earrings"
   },
   {
-   "key": "trijata_1",
-   "name": "Trijata 1",
-   "aliases": [
-    "trijata"
-   ],
-   "file": "art/trijata_1.webp",
+   "key": "trijata",
+   "name": "Trijata",
+   "aliases": [],
+   "file": "art/trijata.webp",
    "views": [
     "front34"
    ],
    "look": "Curly hair, green-yellow-red bead headband, red forehead mark, bead necklaces"
-  },
-  {
-   "key": "trijata_2",
-   "name": "Trijata 2",
-   "aliases": [],
-   "file": "art/trijata_2.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "Curly hair with green bead band, green blouse, brown sari, spear"
   },
   {
    "key": "rakshasa_yoddha",
@@ -362,18 +350,6 @@
     "front34"
    ],
    "look": "Loose long hair, no crown, moustache, yellow cloth, pearls, armlets, broad sword"
-  },
-  {
-   "key": "rakshasa_senapati",
-   "name": "Rakshasa Senapati",
-   "aliases": [
-    "demon general"
-   ],
-   "file": "art/rakshasa_senapati.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "Dark armour, red cape, pointing hand, battle axe"
   },
   {
    "key": "hanuman",
@@ -647,20 +623,6 @@
    "look": "Yellow turban, greying moustache, cream long shirt, lavender shawl, scroll"
   },
   {
-   "key": "rishi",
-   "name": "Rishi",
-   "aliases": [
-    "muni",
-    "sadhu",
-    "sage"
-   ],
-   "file": "art/rishi.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "Dark beard, topknot, red-orange cloth, prayer beads, water pot"
-  },
-  {
    "key": "sutradhar",
    "name": "Sutradhar",
    "aliases": [
@@ -712,18 +674,6 @@
     "front34"
    ],
    "look": "Tall white-silver crown, long white beard"
-  },
-  {
-   "key": "sant_eknath",
-   "name": "Sant Eknath",
-   "aliases": [
-    "eknath"
-   ],
-   "file": "art/sant_eknath.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "White turban, white clothes, dark moustache"
   },
   {
    "key": "brahma",
@@ -826,97 +776,6 @@
     "front34"
    ],
    "look": "Flame hair, copper-red skin, covered bowl of kheer"
-  },
-  {
-   "key": "baal_ram",
-   "name": "Baal Ram",
-   "aliases": [
-    "baby ram",
-    "bal ram",
-    "infant rama"
-   ],
-   "file": "art/baal_ram.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "newborn in golden cradle, yellow blanket"
-  },
-  {
-   "key": "baal_bharat",
-   "name": "Baal Bharat",
-   "aliases": [
-    "baby bharat"
-   ],
-   "file": "art/baal_bharat.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "newborn in golden cradle, orange blanket"
-  },
-  {
-   "key": "baal_lakshman",
-   "name": "Baal Lakshman",
-   "aliases": [
-    "baby laxman",
-    "baal laxman"
-   ],
-   "file": "art/baal_lakshman.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "newborn in golden cradle, green blanket"
-  },
-  {
-   "key": "baal_shatrughna",
-   "name": "Baal Shatrughna",
-   "aliases": [
-    "baby shatrughna"
-   ],
-   "file": "art/baal_shatrughna.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "newborn in golden cradle, pink blanket"
-  },
-  {
-   "key": "nagarvasi_dholak",
-   "name": "Nagarvasi Dholak",
-   "aliases": [],
-   "file": "art/nagarvasi_dholak.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "Ayodhya townsperson, celebrating"
-  },
-  {
-   "key": "nagarvasi_nartaki",
-   "name": "Nagarvasi Nartaki",
-   "aliases": [],
-   "file": "art/nagarvasi_nartaki.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "Ayodhya townsperson, celebrating"
-  },
-  {
-   "key": "nagarvasi_yuvak",
-   "name": "Nagarvasi Yuvak",
-   "aliases": [],
-   "file": "art/nagarvasi_yuvak.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "Ayodhya townsperson, celebrating"
-  },
-  {
-   "key": "nagarvasi_thali",
-   "name": "Nagarvasi Thali",
-   "aliases": [],
-   "file": "art/nagarvasi_thali.webp",
-   "views": [
-    "front34"
-   ],
-   "look": "Ayodhya townsperson, celebrating"
   }
  ]
 }
