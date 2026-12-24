@@ -6,7 +6,7 @@ argument-hint: "[video path]"
 
 # PastelAnime
 
-A story video goes in. A new hand-drawn 2D film comes out, as long as its story needs: 1920x1080, 30 fps, Hindi voices, English captions, soft peach pastel 1990s cel look.
+A story video goes in. A new hand-drawn 2D film comes out, about 8 minutes, longer when the story needs it: 1920x1080, 30 fps, Hindi voices, English captions, soft peach pastel 1990s cel look.
 
 **The one law: a drawing may be moved, turned at a joint, or replaced by another drawing. It is never bent.** A beautiful still picture beats a distorted moving one.
 

@@ -1,6 +1,6 @@
 # PastelAnime
 
-A Claude Code skill. Give it a story video; it makes a new hand-drawn 2D film, as long as the story needs, with its own drawings, Hindi voices and English captions. Drawings are moved, turned at joints or replaced, never bent, and a checker proves it on every film.
+A Claude Code skill. Give it a story video; it makes a new hand-drawn 2D film, about 8 minutes or as long as the story needs, with its own drawings, Hindi voices and English captions. Drawings are moved, turned at joints or replaced, never bent, and a checker proves it on every film.
 
 ## Install
 ```bash

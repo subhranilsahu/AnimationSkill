@@ -4,7 +4,7 @@
 The story sets the length; there is no fixed number.
 1. List every event in the video. Mark it **important** (it changes someone, a later episode needs it, or people know the story by it) or **extra** (travel, repeats, long songs, side talk).
 2. Every important event gets a scene with enough time to be understood and felt, 20 to 40 s, longer for a big moment. Extras are cut or told in one narrator line.
-3. Add the scenes up: that is the length. About 5 minutes is the usual size for a simple episode; a full one runs longer. Never drop or rush an important event to stay short, and never stretch a thin story.
+3. Add the scenes up: that is the length. About 8 minutes is the usual size; an episode with more important events runs longer. Never drop or rush an important event to stay short, and never stretch a thin story.
 4. In the summary show the total, the list of events kept and the list of events cut, and the number of pictures. More length means more pictures, so the user decides on both together.
 
 About 12 lines of speech a minute. Hook in the first 10 s, one clear close.
