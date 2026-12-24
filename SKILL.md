@@ -6,7 +6,7 @@ argument-hint: "[video path]"
 
 # PastelAnime
 
-A story video goes in. A new five-minute hand-drawn 2D film comes out: 1920x1080, 30 fps, Hindi voices, English captions, soft peach pastel 1990s cel look.
+A story video goes in. A new hand-drawn 2D film comes out, as long as its story needs: 1920x1080, 30 fps, Hindi voices, English captions, soft peach pastel 1990s cel look.
 
 **The one law: a drawing may be moved, turned at a joint, or replaced by another drawing. It is never bent.** A beautiful still picture beats a distorted moving one.
 
@@ -19,7 +19,7 @@ All replies are in English, short and simple. Ask one thing at a time.
 2. **When the video arrives** (or came with the command), reply exactly `Got the file Nga` and start the study in the same turn.
 3. **Study.** `PY SK/scripts/intake.py VIDEO PROJECT/study`. View every sheet, read the transcript. Research the story, so no event that later episodes need is lost. List everyone who appears and run `PY SK/scripts/cast.py check NAME ...`.
 4. **Characters.** Use the 60 saved characters as they are; never redraw or redesign one. Exit code 3 means someone is new. Then ask by yourself, before drawing: "I found a new character: NAME, who does ... in the story. Should I make the character image?" Name all new ones in one message, with a suggested look for each.
-5. **Summary.** Send it, then wait for a yes: the five-minute story scene by scene with times, the cast, and how many new pictures it needs from ChatGPT.
+5. **Summary.** Send it, then wait for a yes: the story scene by scene with times, the total length and why, the cast, and how many new pictures it needs from ChatGPT.
 
 ## Make
 6. **New characters first**, only those the user said yes to. Make them in ChatGPT, show them, save them with `cast.py add`. No scene starts before `cast.py check` passes. → `references/drawings.md`
@@ -29,7 +29,7 @@ All replies are in English, short and simple. Ask one thing at a time.
 8. **Voices and times.** Write `script.json`, run `voice.py make`, then `voice.py time`. → `references/story-sound.md`
 9. **Film.** Copy the pattern in `examples/demo/film.py`. → `references/animation.md`
    Look at stills (`cel.py still`) of every shot at its start, middle and end before rendering.
-10. **Render.** `PY SK/scripts/cel.py render film.py OUT.mp4` in the background, about 10 minutes for five minutes of film. It continues where it stopped; after a change add `--fresh`.
+10. **Render.** `PY SK/scripts/cel.py render film.py OUT.mp4` in the background, about 2 minutes for each minute of film. It continues where it stopped; after a change add `--fresh`.
 11. **Check, fix, deliver one video.** All three must print PASSED, then look at the sheets and at 12 frames in a row of every action:
     `check.py rig RIGDIR OUT.jpg` · `check.py film film.py OUT.jpg` · `check.py video OUT.mp4 film.py`
 
