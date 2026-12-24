@@ -28,7 +28,7 @@ def cut(name,v='front34'):
     c=find(name)
     if not c: raise SystemExit(f'not in the library: {name}')
     return view(c,v)                                                                                  # library drawings are stored already cut out
-LOOK=("early 1990s hand-painted cel animation, thin dark ink line, rich warm colours (deep gold, orange, maroon, green, violet) with one soft shadow tone; very clean and crisp; no heavy black outline, no paper texture, no film grain; "
+LOOK=("early 1990s hand-painted cel animation, thin dark ink line, soft warm pastel colours (peach, dusty rose, soft gold, orange, maroon) with one gentle shadow tone; very clean and crisp; no heavy black outline, no paper texture, no film grain; "
       "one plain flat backdrop colour that the character does not wear")
 def prompt(name,look,v,woman):
     c=find(name); same=f"Use the attached picture of {name}. Draw the SAME character again: same face, hair, clothes, colours, jewellery, proportions and drawing style. "

@@ -2,7 +2,7 @@
 
 `library/characters.jpg` shows everyone by name. `cast.py list` gives names and views, `cast.py cut NAME --view V` gives the file. `library/world/` has empty places (`forest_*`, `palace_hall`, ...), props and complete painted scenes (`scene_*`).
 
-The three `scene_cradle_*` pictures are the film's theme. The other scenes and places are paler: use them for layout and paint them again in the theme.
+`scene_queens_close` is the film's theme: match its colours and its quality. `ayodhya_dawn`, `nursery_empty_cradle`, `scene_journey`, `scene_hermitage` and `scene_cradle_wide` are also good enough to use for their own scenes. Use the other scenes and places for layout, and paint them again in the theme.
 
 ## New character
 1. Tell the user who is new. Ask for a look, or offer one from the story. Get a yes for the number of pictures.
