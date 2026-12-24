@@ -1,10 +1,10 @@
 ---
-name: AnimationSkill
-description: Use when the user types /AnimationSkill, gives a video (often a Ramayan or other story episode) and wants it remade as an original hand-drawn 2D animated film, asks for the next episode, a new scene or a new character for such a film, or complains that an animation bends, stretches, wobbles, floats or only shakes a still picture.
+name: PastelAnime
+description: Use when the user types /PastelAnime, gives a video (often a Ramayan or other story episode) and wants it remade as an original hand-drawn 2D animated film, asks for the next episode, a new scene or a new character for such a film, or complains that an animation bends, stretches, wobbles, floats or only shakes a still picture.
 argument-hint: "[video path]"
 ---
 
-# AnimationSkill
+# PastelAnime
 
 A story video goes in. A new five-minute hand-drawn 2D film comes out: 1920x1080, 30 fps, Hindi voices, English captions, soft peach pastel 1990s cel look.
 
