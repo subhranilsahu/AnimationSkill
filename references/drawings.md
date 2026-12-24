@@ -1,8 +1,6 @@
 # Drawings
 
-`library/characters.jpg` shows everyone by name. `cast.py list` gives names and views, `cast.py cut NAME --view V` gives the file. `library/world/` has empty places (`forest_*`, `palace_hall`, ...), props and complete painted scenes (`scene_*`).
-
-`scene_queens_close` is the film's theme: match its colours and its quality. `ayodhya_dawn`, `nursery_empty_cradle`, `scene_journey`, `scene_hermitage` and `scene_cradle_wide` are also good enough to use for their own scenes. Use the other scenes and places for layout, and paint them again in the theme.
+`library/characters.jpg` shows everyone by name. `cast.py list` gives names and views, `cast.py cut NAME --view V` gives the file. `library/theme.webp` is the look and the quality to match. Places are painted new for each film and stay in the project folder, not here.
 
 ## New character
 1. Tell the user who is new. Ask for a look, or offer one from the story. Get a yes for the number of pictures.
@@ -24,7 +22,7 @@ Attach the character's own library picture each time. One sheet gives many drawi
 | Flame, smoke, cloth | ask for one sheet of 4 to 8 drawings of the same thing, same size and base | `drawings.py split` |
 | Talking close | a waist-up picture, same rules as a character | mouths and eyes from it |
 
-Minimum for a speaking part: one body, 3 mouths besides closed, 2 eyes, and one pose drawing for each gesture. A listener needs only the eyes.
+Minimum for a speaking part: one body, a separate head, 3 mouths besides closed (slightly open, half open, open), 2 eyes, and arms or one pose drawing for each gesture. A listener needs only the eyes.
 
 ```
 PY drawings.py split sheet.png tmp rest raised folded
@@ -38,6 +36,8 @@ PY drawings.py soften IN.png OUT.png                            # only when line
 Use a turning arm only when the arm was drawn clear of the body, or the body behind it exists as a drawing.
 `drawings.py limb BASE.png arm.png body.png --poly X Y ... --behind ARMLESS.png`. Ask ChatGPT for the armless body ("the same picture without the right arm, clothing complete behind it"), and bring it to the same canvas with `pose`. Cut across the joint in a round shape, so the ends overlap. Split again at the elbow. The wrist change is a hand or forearm drawing.
 Limits: about 20 degrees at a painted shoulder, more at an elbow hidden under a sleeve or bracelet. Beyond that, a pose drawing.
+
+**Head:** ask for "the same picture without the head, neck, collar and hair at the back complete" and cut the head with `limb --behind`. Pivot at the base of the neck, 6 degrees or less each way. The mouth and eyes are children of the head, so they turn with it. Never cut straight across: a veil or long hair that runs down to the shoulders then shows a step. Cut along the jaw and the inner edge of the veil, leave the veil on the body, and stay within 3 degrees; for more, use a new head drawing.
 
 ## Places
 Ask for the place with nobody in it, and for front things (cradle, pillar, fence) as separate pictures. A person lifted out of a painted scene leaves a hole: get the same scene without that person first. Never smear or blur the hole shut.

@@ -28,6 +28,8 @@ Read `examples/demo/film.py` first; `PY examples/demo/art.py` draws its layers. 
 | `glow` · `air(..., keep=[(x,y,r)])` | light of a fire · petals, leaf, dust, snow, ember; `keep` clears faces |
 | `Shot(name, start, end, draw, cam_a, cam_b, enter)` | camera is (centre x, centre y, zoom) |
 
+A head that turns is a part too: `"head":{"z":11,"parent":"body","pivot":[...],"limit":[-6,6],...}`, and `mouth` and `eyes` then have `"parent":"head"`.
+
 Draw back to front. All character timing goes through `keys`, `cycle`, `blink` and `mouth`, which change at most 12 times a second; the camera moves on every frame. The engine stops with an error on any stretch or on a joint past its limit.
 
 ## Timing

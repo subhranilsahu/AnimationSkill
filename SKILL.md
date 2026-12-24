@@ -16,7 +16,7 @@ A story video goes in. A new five-minute hand-drawn 2D film comes out: 1920x1080
 Reply in the user's language, short and simple. Ask one thing at a time.
 
 1. **Video.** No path given: ask for the video file and stop. Nothing else in that message.
-2. **Images.** Ask if they have pictures to use (new characters, places, a style). "No" is fine: `library/` already holds 72 characters and 27 places and scenes.
+2. **Images.** Ask if they have pictures to use (new characters, places, a style). "No" is fine: `library/` already holds 72 characters and the theme picture; places are painted new for each film.
 3. **Study.** `PY SK/scripts/intake.py VIDEO PROJECT/study`. View every sheet, read the transcript. Research the story, so no event that later episodes need is lost.
 4. **Summary.** Send the user, then wait for their yes:
    - the five-minute story, scene by scene, with times
@@ -25,7 +25,9 @@ Reply in the user's language, short and simple. Ask one thing at a time.
 
 ## Make
 5. **New characters first.** Ask the user how each new one should look, make them in ChatGPT, show them, save them with `cast.py add`. No scene starts before `cast.py check` passes. → `references/drawings.md`
-6. **Action drawings.** List every action in the film. Each needs its own drawing: arms, hands, walk, mouths, eyes, flames. Make the missing ones, then the rigs. Quiet shots: whole paintings with lifted eyelids, mouths and flames (`repaint.py`). → `references/drawings.md`
+6. **Drawings.** Go through the shots and list what moves in each, before asking ChatGPT for anything. → `references/drawings.md`
+   - *Someone speaks or acts:* separate PNGs. Head, upper arm, forearm, hand poses, eyes, four mouths, and the body painted complete behind them.
+   - *Quiet shot, or hands on an object:* one whole painting; lift only eyelids, mouth and flames from an edited copy (`repaint.py`).
 7. **Voices and times.** Write `script.json`, run `voice.py make`, then `voice.py time`. → `references/story-sound.md`
 8. **Film.** Copy the pattern in `examples/demo/film.py`. → `references/animation.md`
    Look at stills (`cel.py still`) of every shot at its start, middle and end before rendering.
@@ -35,44 +37,41 @@ Reply in the user's language, short and simple. Ask one thing at a time.
 
 Keep `PROJECT/plan.md` current (summary, cast, drawings made, next step), so a new session can go on. Never overwrite an earlier render: v1, v2, v3.
 
-## Animation law
+## Movement
 | Wanted | Do | Never |
 |---|---|---|
-| Arm or hand gesture | Turn upper arm and forearm at their joints, swap the hand drawing. Big change: new pose drawing | Bend, shear or warp the picture |
-| Talking | Swap small registered mouth drawings by sound: closed, slightly open, half open, open, and back through the same steps | Stretch the lips or jaw; jump between one open and one closed picture |
-| Head turn, nod, look down | Head as its own PNG, turned a few degrees at the neck over a finished neck and hair behind it. Bigger turn: new head drawings with in-betweens | Bend the neck, tilt the whole body, shear the face |
-| Blink | Swap eye drawings: half, shut, shut, half | Squash the eye |
-| Walking | A walk sheet; the body advances with each drawing | Slide or rock a standing figure |
-| Fire, cloth, water, smoke | A cycle of 4 to 8 drawings at 8 per second | Ripple one drawing |
-| Quiet moment | Hold still. Blink, camera drift, petals behind | Breathing by scaling, floating, swaying |
-| Someone touches a thing | Paint contact into one drawing | Two cut-outs that nearly touch |
-| Drawing is missing | Make it, or keep the pose still | Fake it |
+| Hand or arm | Turn upper arm and forearm at their joints, swap the hand drawing. Big gesture: new pose drawing | Bend, shear or warp |
+| Head turn, nod, look down | Head PNG turns a few degrees at the neck, over a finished neck and hair. More than that: new head drawings with in-betweens | Tilt the whole body, shear the face |
+| Talking | Registered mouth drawings that follow the voice in small steps: closed, slightly open, half open, open, and back the same way | Stretch lips or jaw; flip between one open and one closed picture |
+| Blink | Eye drawings: half, shut, shut, half | Squash the eye |
+| Walk | A walk sheet; the body advances with each drawing | Slide or rock a standing figure |
+| Fire, cloth, water, smoke | 4 to 8 drawings, about 8 per second. With only two, change each part at its own time | Ripple one drawing; flash the whole shape |
+| Touching an object | Hands and object in one drawing | Cut a painted hand apart; two cut-outs that nearly touch |
+| Quiet moment | Hold still: blink, camera drift, petals behind | Breathing by scaling, floating, swaying |
+| Drawing is missing | Make it, or hold the pose and tell the user | Fake it |
 
 | Thought | Truth |
 |---|---|
 | "A tiny warp will not be seen" | It was seen, and the film was rejected as rubber |
-| "The ChatGPT limit is small, so I will bend this one" | Hold the pose still and tell the user which drawing is missing |
-| "It looks frozen" | Add a camera move, a blink, a reaction shot |
+| "The ChatGPT limit is small, so I will bend this one" | Hold the pose and name the missing drawing |
+| "Nothing bends, so eyes and lips are enough" | Rejected too: hands and heads have to act |
 | "`check.py` fails only a little" | Fix the film, not the check |
 
-## Movement every speaking or acting shot needs
-Plan it before asking for drawings, because the separate PNGs come from ChatGPT: head, upper arm, forearm, hands in the needed poses, eyes and four mouths, plus the body painted complete behind them. A whole painting with only blinking eyes and lips is for quiet listening shots. Hands that touch an object stay in one drawing with it.
+## Look
+- **Theme and quality: `library/theme.webp`, in every film.** Soft peach and dusty rose light, clear warm skin, thin brown lines, flat clean colour with one gentle shadow tone, pale soft background behind crisp people. Attach it to every new scene, in one ChatGPT chat.
+- Fit light and colours to the place and time yourself (green hermitage, golden field, gentle evening), with the same softness, line and quality. Dark violet evenings through the whole film were rejected.
+- View every painting at full size; paint a weak one again. No hard sharpening, darkening, colour filters, thick black lines, grain or 3D shading.
+- Separate PNGs are drawn for their scene: same light, line and scale as the painting behind them, with a ground shadow, so nobody looks pasted on.
+- Before building the film, put one still of every scene on one sheet beside the theme. Paint again what looks like another film.
 
-## Look and feel
-- Characters look exactly like their drawings, truly sharp. Thin clean lines, the same in every scene. No bold black outlines, grain or 3D shading.
-- **One theme in the whole film: `library/world/scene_queens_close.webp`.** Soft peach and dusty rose light, clear warm skin, thin brown lines, flat clean colour with one gentle shadow tone, a pale and slightly soft background behind crisp people. Fit the light and colours to each scene's place and time (green hermitage, golden field, evening), but every scene keeps this softness, line and quality. Attach that picture as the style guide for every new scene, in one ChatGPT chat.
-- Picture quality comes first: view every painting at full size and paint a weak one again. Never sharpen hard or darken; it makes the lines thick and black.
-- Mouths open and close gradually through several small steps with the voice. One open and one closed picture looks jerky.
-- Paint a scene whole, with its people, hands and props in it. Never paste flat cut-outs on a painted place, never cut a painted hand apart, never use a colour filter to fake the theme.
-- Before the film is built, put one still of every scene on one sheet beside the theme picture. One that looks like another film is painted again.
-- One calm face. Expressions change very little and slowly.
-- Calm, soft backgrounds. A few petals, leaves or birds, never over a face.
-- A new angle about every 5 seconds with a slow drift. Few close-ups, only for a real feeling, from a close drawing and not from zooming.
-- Speaker's face on screen while they talk; reaction shots of listeners; everyone keeps their side.
-- Clean cuts inside a scene. `enter="veil"` when place or time changes. Two pictures never lie over each other.
-- Each arrival is shown once. A card tells how many days have passed. The narrator introduces every new person.
-- Captions: English, white Helvetica Bold, dark outline, same place, clear of faces (`cel.caption`).
-- No silence over 1 to 2 seconds.
+## Direction
+- One calm face; expressions change little and slowly. Speaker on screen, reaction shots of listeners, everyone keeps their side.
+- A new angle about every 5 seconds with a slow drift. Few close-ups, from a close drawing and not from zooming. Heads stay whole in the frame.
+- Calm backgrounds; petals, leaves or birds never cross a face.
+- Clean cuts inside a scene, `enter="veil"` when place or time changes. Two pictures never lie over each other.
+- Each arrival is shown once. A card tells how much time has passed. The narrator introduces every new person.
+- Captions: English, white Helvetica Bold, dark outline, clear of faces (`cel.caption`).
+- No silence over 1 to 2 seconds, low wind, a distinct voice for each role.
 
 ## Boundaries
 - The video is a source of story only. Its pictures, sound, voices and exact dialogue never enter the film. Never upload its frames or photos of actors anywhere; faces are original designs.
