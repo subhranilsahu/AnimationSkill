@@ -2,6 +2,14 @@
 
 `library/characters.jpg` shows everyone by name. `cast.py list` gives names and views, `cast.py cut NAME --view V` gives the file. `library/theme.webp` is the look and the quality to match. Places are painted new for each film and stay in the project folder, not here.
 
+## Right the first time, at the highest quality
+The limit is small and quality is never traded for it. Before the first picture:
+1. Write the full list for the whole episode: every scene, person, pose, head, hand, mouth and eye drawing, with the shot that uses it. Join what fits on one sheet; drop what no shot uses.
+2. Write every prompt out in full before opening ChatGPT: who (with their library picture attached), exact pose and hands, what they hold, which way they look, camera distance, light, backdrop, and `library/theme.webp` attached for the look. Add: "five fingers on each hand, whole figure in frame, thin clean lines, crisp, no text".
+3. Main people and close shots get a picture of their own, at the largest size offered. Only small or background figures share a sheet.
+4. Make one picture first and compare it with the theme at full size. Correct the prompt wording there, then make the rest in the same chat.
+5. View each picture at full size as it arrives: hands, eyes, face like the library, line, colour, sharpness, room around the figure for the cut. A weak one is made again at once and never repaired in code or used "for now".
+
 ## New character
 1. Tell the user who is new. Ask for a look, or offer one from the story. Get a yes for the number of pictures.
 2. `cast.py prompt NAME "look" [--woman]` prints the text. In ChatGPT (the user's browser, their account) attach **one** library picture as the style guide, paste, make the picture, download it.

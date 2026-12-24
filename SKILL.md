@@ -25,7 +25,7 @@ Reply in the user's language, short and simple. Ask one thing at a time.
 
 ## Make
 5. **New characters first.** Ask the user how each new one should look, make them in ChatGPT, show them, save them with `cast.py add`. No scene starts before `cast.py check` passes. → `references/drawings.md`
-6. **Drawings.** Go through the shots and list what moves in each, before asking ChatGPT for anything. → `references/drawings.md`
+6. **Drawings.** Go through the shots and list what moves in each, before asking ChatGPT for anything. All pictures are planned together and made right the first time, at the highest quality. → `references/drawings.md`
    - *Someone speaks or acts:* separate PNGs. Head, upper arm, forearm, hand poses, eyes, four mouths, and the body painted complete behind them.
    - *Quiet shot, or hands on an object:* one whole painting; lift only eyelids, mouth and flames from an edited copy (`repaint.py`).
 7. **Voices and times.** Write `script.json`, run `voice.py make`, then `voice.py time`. → `references/story-sound.md`
